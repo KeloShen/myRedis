@@ -1,0 +1,6 @@
+build-essential
+cmake
+gdb
+git
+pkg-config
+
