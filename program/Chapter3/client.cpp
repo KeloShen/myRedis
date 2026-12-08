@@ -10,35 +10,35 @@
 #include <sys/socket.h>
 #include <string.h>
 #include <unistd.h>
+#include <stdio.h>
+ #include <arpa/inet.h>
 
+int main(){
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0){
+        die("socket");
+    };
 
-#define INDOOR_LOOPBACK 127.0.0.1
+    struct sockaddr_in addr = {};
+    addr.sin_family = AF_INET;
+    addr.sin_port = ntohs(1234);
+    addr.sin_addr.s_addr = ntohl(INADDR_LOOPBACK);
+    int rv = connect(fd,(const sockaddr *)&addr, sizeof(addr));
+    if (rv){
+        die("connect");
+    };
 
-int fd = socket(AF_INET, SOCK_STREAM, 0);
-if (fd < 0){
-    die("socket");
-};
+    char msg[] = "hello";
+    write(fd, msg, strlen(msg));
 
-struct sockaddr_in addr = {};
-addr.sin_family = AF_INET;
-addr.port = ntohs(1234);
-addr.sin_addr.s_addr = ntohl(INDOOR_LOOPBACK);
-int rv = connect(fd,(const sockaddr *)&addr, sizeof(addr));
-if (rv){
-    die("connect");
-};
+    char rbuf[64] = {};
+    ssize_t n = read(fd, rbuf, sizeof(rbuf)-1);
+    if (n < 0){
+        die("read");
+    };
+    printf("server says %s \n", rbuf);
 
-char msg[] = "hello";
-write(fd, msg, strlen(msg));
-
-char rbuf[64] = {};
-ssize_t n = read(fd, rbuf, sizeof(rbuf)-1);
-if (n < 0){
-    die("read");
-};
-printf("server says %s \n", rbuf);
-
-close(fd);
-
+    close(fd);
+}
 
 
