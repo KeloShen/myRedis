@@ -5,6 +5,8 @@
 #include <errno.h>
 #include <unistd.h>
 #include <assert.h>
+#include <stdint.h>   // int32_t、uint32_t
+#include <stddef.h>   // size_t
 #include "common.h"
 
 
@@ -18,7 +20,7 @@ void die(const char *m){
 }
 
 
-static int32_t read_all(int fd, char* rbuf, size_t n){
+int32_t read_all(int fd, char* rbuf, size_t n){
     while (n > 0){
         ssize_t rv = read(fd, rbuf, n);
         if (rv <= 0){
@@ -31,7 +33,7 @@ static int32_t read_all(int fd, char* rbuf, size_t n){
     return 0;
 }
 
-static int32_t write_all(int fd, char* wbuf, size_t n){
+int32_t write_all(int fd, char* wbuf, size_t n){
     while(n > 0){
         ssize_t rv = write(fd, wbuf, n);
         if (rv <= 0){
@@ -41,4 +43,5 @@ static int32_t write_all(int fd, char* wbuf, size_t n){
         n -= (size_t)rv;
         wbuf += rv;
     }
+    return 0;
 }

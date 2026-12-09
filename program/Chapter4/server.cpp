@@ -5,11 +5,9 @@
 #include <string.h>
 #include <errno.h>
 #include <netinet/in.h>
+#include <cstdint>
 
-
-static void do_something();
 static int32_t one_request(int conn_fd);
-
 
 int main(){
     int fd = socket(AF_INET, SOCK_STREAM, 0);
@@ -44,7 +42,7 @@ int main(){
                 break;
             };
         }
-        close(fd);
+        close(conn_fd);
     };
 }
 
@@ -73,7 +71,7 @@ static int32_t one_request(int conn_fd){
     };
 
     // do something
-    printf("client says %.*s", len, &rbuf[4]);
+    printf("client says %.*s\n", len, &rbuf[4]);
 
     // reply using same protocol
     const char reply[] = "shut the fuck up";

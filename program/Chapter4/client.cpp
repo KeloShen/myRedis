@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <netinet/in.h>
 #include <assert.h>
+#include <cstdint>
 
 static int32_t query(int fd, char const *text);
 
@@ -81,6 +82,6 @@ static int32_t query(int fd, char const *text){
     };
 
     // do something
-    printf("server says %.*s", len, &rbuf[4]);
+    printf("server says %.*s\n", len, &rbuf[4]);
     return 0;
 }
