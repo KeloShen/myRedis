@@ -1,1 +1,18 @@
+# macOS
 .DS_Store
+
+# ---- 编译产物 ----
+# 目标文件、库
+*.o
+*.a
+*.so
+
+# program/ 下编译出来的可执行文件没有扩展名（server、client、fnptr……）：
+# 先忽略 program/ 下的所有文件，再把有扩展名的源代码（.cpp/.c/.h 等）和目录加回来
+program/**/*
+!program/**/
+!program/**/*.*
+!program/**/Makefile
+
+# macOS 下 -g 生成的调试信息目录（必须放在上面「加回目录」那条之后，否则会被加回来）
+*.dSYM/
