@@ -9,7 +9,7 @@
 #include <fcntl.h>
 #include <vector>
 #include <poll.h>
-#include<assert.h>
+#include <assert.h>
 
 
 // Pseudo Code
@@ -187,6 +187,10 @@ static void handle_read(Conn* conn){
     // 5. Remove the message from 'Conn::incoming'
     try_one_request(conn);
 
+    if(conn->outgoing.size() > 0){
+        conn->want_write = true;
+        conn->want_read = false;
+    }
 }
 
 static void handle_write(Conn* conn){
@@ -198,6 +202,11 @@ static void handle_write(Conn* conn){
     }
 
     buf_consume(conn->outgoing,(size_t)rv);
+
+    if (conn->outgoing.size() == 0){
+        conn->want_write = false;
+        conn->want_read = true;
+    }
 
 }
 
