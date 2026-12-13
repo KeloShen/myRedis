@@ -82,7 +82,3 @@ static void do_something(int conn_fd){
     char wbuf[] = "world";
     write(conn_fd, wbuf, strlen(wbuf));
 }
-
-
-
-
