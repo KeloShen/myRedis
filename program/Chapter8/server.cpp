@@ -53,6 +53,9 @@ static void buf_append(std::vector<uint8_t> &buf, const u_int8_t* data, size_t l
 static void buf_consume(std::vector<uint8_t> &buf, size_t n);
 static bool try_one_request(Conn* conn);
 static void do_request(std::vector<std::string> &cmd, Response &out);
+static void do_get(std::vector<std::string> &cmd, Response &out);
+static void do_set(std::vector<std::string> &cmd, Response &out);
+static void do_del(std::vector<std::string> &cmd, Response &out);
 static int32_t parse_req(const u_int8_t *data, size_t size, std::vector<std::string> &out);
 static bool read_u32(const u_int8_t *&cur, const u_int8_t *&end, u_int32_t &out);
 static bool read_str(const u_int8_t *&cur, const u_int8_t *&end, size_t n, std::string &out);
