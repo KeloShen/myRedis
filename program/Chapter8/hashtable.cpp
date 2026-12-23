@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <stdlib.h>     // calloc(), free()
 
+static void hm_help_rehashing(HMap* hmap);
 
 // Hashtables for Redis
 
@@ -24,7 +25,7 @@
 // };
 
 static void h_init(HTable* htab, size_t n){      // n is array size
-    assert(n > 0 && ((n-1) & n == 0)); // n must be power of 2
+    assert(n > 0 && (((n-1) & n) == 0)); // n must be power of 2
     htab->tab = (HNode**)calloc(n, sizeof(HNode*));
     htab->mask = n-1;
     htab->size = 0;
